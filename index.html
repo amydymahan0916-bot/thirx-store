@@ -1,0 +1,561 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080914">
+<title>THIRX | فروشگاه تیرکس</title>
+<meta name="description" content="فروشگاه خدمات مجازی تیرکس، سفارش ممبر روبیکا">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg:#080914;
+  --panel:#111426;
+  --purple:#a855f7;
+  --blue:#438cff;
+  --text:#f7f7ff;
+  --muted:#969bb5;
+  --border:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Vazirmatn',Tahoma,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  background:
+   radial-gradient(ellipse at 15% 15%,#43207840,transparent 42%),
+   radial-gradient(ellipse at 85% 60%,#0754a333,transparent 40%),
+   #080914;
+}
+body:after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  opacity:.15;
+  background-image:linear-gradient(#ffffff09 1px,transparent 1px),
+  linear-gradient(90deg,#ffffff09 1px,transparent 1px);
+  background-size:40px 40px;
+  pointer-events:none;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.container{width:min(1100px,92%);margin:auto}
+header{
+  padding:22px 0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.logo{
+  font-size:27px;
+  font-weight:900;
+  letter-spacing:3px;
+  background:linear-gradient(90deg,#bd83ff,#58aaff);
+  color:transparent;
+  background-clip:text;
+}
+.status{
+  font-size:12px;
+  color:#66e5ae;
+  background:#66e5ae12;
+  border:1px solid #66e5ae35;
+  padding:8px 14px;
+  border-radius:30px;
+}
+.status:before{
+  content:"";
+  display:inline-block;
+  width:7px;height:7px;
+  background:#66e5ae;
+  border-radius:50%;
+  margin-left:8px;
+  box-shadow:0 0 10px #66e5ae;
+}
+.hero{
+  text-align:center;
+  padding:65px 10px 45px;
+  animation:appear .8s ease both;
+}
+.eyebrow{
+  display:inline-block;
+  color:#c99aff;
+  border:1px solid #a855f744;
+  background:#a855f711;
+  border-radius:30px;
+  padding:8px 17px;
+  font-size:12px;
+  margin-bottom:23px;
+}
+.hero h1{
+  font-size:clamp(35px,7vw,66px);
+  line-height:1.4;
+  font-weight:900;
+}
+.gradient{
+  background:linear-gradient(100deg,#b76cff,#5da9ff);
+  color:transparent;
+  background-clip:text;
+}
+.hero p{
+  color:var(--muted);
+  margin:15px auto 0;
+  max-width:550px;
+  line-height:2.1;
+  font-size:14px;
+}
+.hero-line{
+  width:100px;height:3px;
+  margin:27px auto 0;
+  border-radius:10px;
+  background:linear-gradient(90deg,#a855f7,#438cff);
+  box-shadow:0 0 18px #a855f7;
+}
+.section-title{
+  font-size:21px;
+  font-weight:800;
+  margin-bottom:20px;
+}
+.products{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
+  padding-bottom:45px;
+}
+.card{
+  position:relative;
+  padding:27px;
+  border:1px solid var(--border);
+  background:linear-gradient(145deg,#15182cdd,#0e1020ee);
+  border-radius:23px;
+  overflow:hidden;
+  transition:.35s;
+  animation:appear .8s ease both;
+}
+.card:hover{
+  transform:translateY(-7px);
+  border-color:#a855f77a;
+  box-shadow:0 15px 45px #0008,0 0 25px #8747d51a;
+}
+.card:before{
+  content:"";
+  position:absolute;
+  width:150px;height:150px;
+  border-radius:50%;
+  background:#9b50ff;
+  filter:blur(90px);
+  opacity:.13;
+  top:-80px;left:-30px;
+}
+.icon{
+  width:58px;height:58px;
+  display:grid;place-items:center;
+  border-radius:17px;
+  font-size:26px;
+  background:linear-gradient(140deg,#9d50ed35,#438cff25);
+  border:1px solid #a855f744;
+  margin-bottom:20px;
+}
+.card h2{font-size:20px;margin-bottom:8px}
+.card p{font-size:13px;color:var(--muted);line-height:2}
+.price{
+  margin:23px 0;
+  font-size:24px;
+  font-weight:900;
+}
+.price small{font-size:12px;color:var(--muted);font-weight:400}
+.primary{
+  border:0;
+  width:100%;
+  padding:14px;
+  color:white;
+  font-weight:800;
+  border-radius:13px;
+  background:linear-gradient(100deg,#963de0,#426ff2);
+  box-shadow:0 7px 22px #713bd53b;
+  transition:.25s;
+}
+.primary:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 28px #713bd566;
+}
+.info{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-bottom:50px;
+}
+.info-item{
+  background:#ffffff06;
+  border:1px solid var(--border);
+  padding:17px 10px;
+  border-radius:15px;
+  text-align:center;
+  font-size:12px;
+  color:var(--muted);
+}
+.info-item strong{
+  display:block;
+  color:white;
+  font-size:14px;
+  margin-bottom:7px;
+}
+footer{
+  text-align:center;
+  padding:25px 10px 35px;
+  border-top:1px solid var(--border);
+  color:#777d96;
+  font-size:12px;
+  line-height:2.3;
+}
+.page{display:none;animation:appear .4s ease both}
+.page.active{display:block}
+.back{
+  border:1px solid var(--border);
+  color:white;
+  background:#ffffff09;
+  border-radius:12px;
+  padding:10px 16px;
+  margin:20px 0;
+}
+.panel{
+  max-width:530px;
+  margin:10px auto 60px;
+  padding:26px;
+  background:linear-gradient(145deg,#171a30,#0f1120);
+  border:1px solid var(--border);
+  border-radius:23px;
+  box-shadow:0 20px 60px #0005;
+}
+.panel h2{font-size:23px;margin-bottom:8px}
+.subtitle{color:var(--muted);font-size:13px;line-height:2;margin-bottom:24px}
+.field-label{
+  display:block;
+  font-size:13px;
+  margin:18px 0 9px;
+  color:#d4d5e6;
+}
+.input{
+  width:100%;
+  padding:14px;
+  border-radius:12px;
+  outline:none;
+  border:1px solid var(--border);
+  color:white;
+  background:#080b19;
+  transition:.2s;
+}
+.input:focus{border-color:#a855f7}
+.input::placeholder{color:#676d84}
+.hint{font-size:11px;color:var(--muted);margin-top:8px}
+.summary{
+  padding:17px;
+  margin:22px 0;
+  background:#ffffff07;
+  border:1px solid var(--border);
+  border-radius:14px;
+}
+.summary-row{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  margin:10px 0;
+  font-size:13px;
+  color:var(--muted);
+}
+.summary-row strong{color:white}
+.total{
+  padding-top:13px;
+  border-top:1px solid var(--border);
+  font-size:16px;
+}
+.total strong{color:#c28aff;font-size:20px}
+.bank{
+  padding:20px;
+  border:1px solid #a855f74a;
+  background:linear-gradient(135deg,#6334a31e,#2865a51c);
+  border-radius:16px;
+  margin:20px 0;
+}
+.bank-title{font-size:12px;color:#c5b0e8}
+.card-number{
+  font-size:clamp(18px,5vw,24px);
+  direction:ltr;
+  text-align:center;
+  font-weight:900;
+  letter-spacing:2px;
+  margin:17px 0;
+}
+.owner{text-align:center;color:#c9cce0;font-size:13px}
+.copy{
+  display:block;
+  width:100%;
+  padding:12px;
+  margin-top:17px;
+  color:#d7c4ff;
+  border:1px solid #a855f766;
+  background:#a855f71a;
+  border-radius:11px;
+}
+.notice{
+  background:#f5a62312;
+  border:1px solid #f5a62335;
+  color:#f3cb86;
+  padding:13px;
+  font-size:12px;
+  line-height:2;
+  border-radius:12px;
+  margin:18px 0;
+}
+.support{
+  display:block;
+  text-decoration:none;
+  text-align:center;
+  color:white;
+  padding:15px;
+  border-radius:13px;
+  font-weight:800;
+  background:linear-gradient(100deg,#1687d8,#6555e9);
+}
+.secondary{
+  width:100%;
+  padding:13px;
+  border:1px solid var(--border);
+  color:white;
+  background:#ffffff08;
+  border-radius:12px;
+  margin-top:10px;
+}
+@keyframes appear{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:650px){
+  .products{grid-template-columns:1fr}
+  .hero{padding-top:45px}
+  .info{grid-template-columns:1fr}
+  .card{padding:23px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div class="logo">THIRX.</div>
+  <div class="status">فروشگاه آنلاین</div>
+</header>
+
+<main>
+<section id="home" class="page active">
+  <div class="hero">
+    <div class="eyebrow">✦ فروشگاه خدمات مجازی تیرکس ✦</div>
+    <h1>رشد متفاوت با<br><span class="gradient">قدرت THIRX</span></h1>
+    <p>خدمات افزایش ممبر روبیکا با تجربه‌ای سریع، ساده و حرفه‌ای. خدمات موردنظرت رو انتخاب کن و سفارشت رو ثبت کن.</p>
+    <div class="hero-line"></div>
+  </div>
+
+  <h2 class="section-title">انتخاب خدمات</h2>
+  <div class="products">
+    <article class="card">
+      <div class="icon">◈</div>
+      <h2>ممبر کانال</h2>
+      <p>افزایش تعداد اعضای کانال روبیکا با ثبت سفارش آسان.</p>
+      <div class="price">۶۷,۰۰۰ <small>تومان / هر ۱۰۰۰ ممبر</small></div>
+      <button class="primary" onclick="selectProduct('channel')">سفارش ممبر کانال ←</button>
+    </article>
+    <article class="card">
+      <div class="icon">✧</div>
+      <h2>ممبر گروه</h2>
+      <p>افزایش اعضای گروه روبیکا با انتخاب تعداد دلخواه.</p>
+      <div class="price">۲۲,۰۰۰ <small>تومان / هر ۱۰۰۰ ممبر</small></div>
+      <button class="primary" onclick="selectProduct('group')">سفارش ممبر گروه ←</button>
+    </article>
+  </div>
+
+  <div class="info">
+    <div class="info-item"><strong>✦ قیمت شفاف</strong>محاسبه قبل از پرداخت</div>
+    <div class="info-item"><strong>✦ سفارش آسان</strong>مراحل ساده و سریع</div>
+    <div class="info-item"><strong>✦ پشتیبانی</strong>ارتباط در روبیکا</div>
+  </div>
+</section>
+
+<section id="order" class="page">
+  <button class="back" onclick="showPage('home')">→ بازگشت به فروشگاه</button>
+  <div class="panel">
+    <h2 id="orderTitle">ثبت سفارش</h2>
+    <p class="subtitle">تعداد ممبر موردنظر رو وارد کن تا مبلغ سفارش محاسبه بشه.</p>
+
+    <label class="field-label" for="quantity">تعداد ممبر</label>
+    <input class="input" id="quantity" type="number" min="1000" step="1000" value="1000" inputmode="numeric">
+    <p class="hint">حداقل سفارش ۱۰۰۰ ممبر است. تعداد باید مضربی از ۱۰۰۰ باشد.</p>
+
+    <label class="field-label" for="target">لینک کانال یا گروه روبیکا</label>
+    <input class="input" id="target" type="text" placeholder="https://rubika.ir/..." dir="ltr">
+
+    <div class="summary">
+      <div class="summary-row"><span>نوع خدمات</span><strong id="serviceName">ممبر کانال</strong></div>
+      <div class="summary-row"><span>تعداد</span><strong id="countText">۱,۰۰۰</strong></div>
+      <div class="summary-row"><span>قیمت هر ۱۰۰۰ عدد</span><strong id="unitPrice">۶۷,۰۰۰ تومان</strong></div>
+      <div class="summary-row total"><span>مبلغ قابل پرداخت</span><strong id="totalPrice">۶۷,۰۰۰ تومان</strong></div>
+    </div>
+    <button class="primary" onclick="goPayment()">ادامه و مشاهده اطلاعات پرداخت</button>
+  </div>
+</section>
+
+<section id="payment" class="page">
+  <button class="back" onclick="showPage('order')">→ بازگشت به سفارش</button>
+  <div class="panel">
+    <h2>پرداخت سفارش</h2>
+    <p class="subtitle">مبلغ نمایش‌داده‌شده رو به شماره کارت زیر واریز کن.</p>
+
+    <div class="summary">
+      <div class="summary-row"><span>شماره سفارش</span><strong id="orderId">—</strong></div>
+      <div class="summary-row"><span>خدمات</span><strong id="payService">—</strong></div>
+      <div class="summary-row"><span>تعداد</span><strong id="payCount">—</strong></div>
+      <div class="summary-row total"><span>مبلغ پرداخت</span><strong id="payTotal">—</strong></div>
+    </div>
+
+    <div class="bank">
+      <div class="bank-title">اطلاعات کارت مقصد</div>
+      <div class="card-number">6219 8618 4156 6424</div>
+      <div class="owner">به نام: عسگری</div>
+      <button class="copy" onclick="copyCard()">▣ کپی شماره کارت</button>
+    </div>
+
+    <div class="notice">
+      ⚠️ پس از واریز وجه، تصویر رسید پرداخت و اطلاعات سفارش رو برای پشتیبانی تیرکس ارسال کن. سفارش بعد از بررسی و تأیید پرداخت پیگیری می‌شه.
+    </div>
+
+    <a class="support" id="supportLink" href="https://rubika.ir/PV_thirx" target="_blank" rel="noopener">
+      پرداخت کردم | ارسال رسید به پشتیبانی
+    </a>
+    <button class="secondary" onclick="showPage('home')">بازگشت به صفحه اصلی</button>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="logo">THIRX.</div>
+  فروشگاه خدمات مجازی تیرکس
+  <br>© 2026 THIRX. All rights reserved.
+</footer>
+</div>
+
+<script>
+const CARD = "6219861841566424";
+const SUPPORT = "https://rubika.ir/PV_thirx";
+
+const services = {
+  channel: {name:"ممبر کانال",price:67000},
+  group: {name:"ممبر گروه",price:22000}
+};
+
+let currentType = "channel";
+let currentOrder = null;
+
+const format = n => new Intl.NumberFormat("fa-IR").format(n);
+const money = n => format(n) + " تومان";
+
+function showPage(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function selectProduct(type){
+  currentType=type;
+  const service=services[type];
+  document.getElementById("orderTitle").textContent="سفارش "+service.name;
+  document.getElementById("serviceName").textContent=service.name;
+  document.getElementById("unitPrice").textContent=money(service.price);
+  document.getElementById("quantity").value=1000;
+  document.getElementById("target").value="";
+  updatePrice();
+  showPage("order");
+}
+
+function updatePrice(){
+  const quantity=Number(document.getElementById("quantity").value)||0;
+  const valid=Math.max(0,quantity);
+  const total=(valid/1000)*services[currentType].price;
+  document.getElementById("countText").textContent=format(valid);
+  document.getElementById("totalPrice").textContent=money(total);
+}
+
+document.getElementById("quantity").addEventListener("input",updatePrice);
+
+function goPayment(){
+  const quantity=Number(document.getElementById("quantity").value);
+  const target=document.getElementById("target").value.trim();
+
+  if(!Number.isSafeInteger(quantity)||quantity<1000||quantity%1000!==0){
+    alert("تعداد باید حداقل ۱۰۰۰ و مضربی از ۱۰۰۰ باشد.");
+    return;
+  }
+  if(!target){
+    alert("لطفاً لینک کانال یا گروه روبیکا را وارد کن.");
+    return;
+  }
+  if(!/^(https?:\/\/)?(rubika\.ir|rubika\.com)\//i.test(target)){
+    alert("لطفاً لینک معتبر کانال یا گروه روبیکا را وارد کن.");
+    return;
+  }
+
+  const service=services[currentType];
+  currentOrder={
+    id:"TX-"+Date.now().toString().slice(-9),
+    type:service.name,
+    quantity,
+    target,
+    total:(quantity/1000)*service.price
+  };
+
+  document.getElementById("orderId").textContent=currentOrder.id;
+  document.getElementById("payService").textContent=currentOrder.type;
+  document.getElementById("payCount").textContent=format(quantity);
+  document.getElementById("payTotal").textContent=money(currentOrder.total);
+
+  // سفارش در نسخه فرانت‌اند فقط در همین مرورگر نگهداری می‌شود.
+  const message=[
+    "سلام، برای ثبت سفارش تیرکس پیام می‌دهم.",
+    "شماره سفارش: "+currentOrder.id,
+    "خدمت: "+currentOrder.type,
+    "تعداد: "+format(quantity),
+    "لینک: "+target,
+    "مبلغ: "+money(currentOrder.total),
+    "لطفاً سفارش من را بررسی کنید."
+  ].join("\n");
+
+  document.getElementById("supportLink").href=
+    SUPPORT+"?text="+encodeURIComponent(message);
+
+  showPage("payment");
+}
+
+async function copyCard(){
+  try{
+    await navigator.clipboard.writeText(CARD);
+    alert("شماره کارت کپی شد.");
+  }catch(e){
+    const input=document.createElement("textarea");
+    input.value=CARD;
+    document.body.appendChild(input);
+    input.select();
+    document.execCommand("copy");
+    input.remove();
+    alert("شماره کارت کپی شد.");
+  }
+}
+</script>
+</body>
+</html>
